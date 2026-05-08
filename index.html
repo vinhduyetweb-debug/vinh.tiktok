@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>TikTok Mobile Video Viewer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <button id="openMenuBtn" class="pill">☰ Video</button>
+      <button id="muteBtn" class="pill">🔇 Muted</button>
+    </header>
+
+    <section id="emptyState" class="empty">
+      <h1>Video Swipe</h1>
+      <p>Xem video dạng TikTok trên điện thoại.</p>
+      <button id="startBtn" class="primary">Thêm video</button>
+    </section>
+
+    <section id="feed" class="feed" aria-label="Danh sách video"></section>
+
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawerPanel">
+        <div class="drawerHead">
+          <h2>Thêm nguồn video</h2>
+          <button id="closeMenuBtn" class="iconBtn">×</button>
+        </div>
+
+        <label class="blockBtn">
+          Chọn nhiều video từ điện thoại
+          <input id="fileInput" hidden type="file" accept="video/*" multiple />
+        </label>
+
+        <label class="blockBtn">
+          Chọn cả thư mục video
+          <input id="folderInput" hidden type="file" accept="video/*" webkitdirectory multiple />
+        </label>
+
+        <div class="hint">
+          Trên một số iPhone, chọn thư mục có thể không hoạt động. Khi đó dùng “Chọn nhiều video”.
+        </div>
+
+        <div class="formGroup">
+          <label>Google Drive Folder ID hoặc link thư mục public</label>
+          <input id="driveFolderInput" placeholder="https://drive.google.com/drive/folders/..." />
+        </div>
+
+        <div class="formGroup">
+          <label>Google Drive API Key</label>
+          <input id="apiKeyInput" placeholder="Dán API key đã restrict domain" />
+        </div>
+
+        <button id="loadDriveBtn" class="primary full">Tải video từ Drive folder</button>
+
+        <div class="formGroup">
+          <label>Hoặc thêm 1 link video trực tiếp</label>
+          <input id="directLinkInput" placeholder="https://.../video.mp4" />
+        </div>
+
+        <button id="addDirectBtn" class="secondary full">Thêm link video</button>
+
+        <button id="clearBtn" class="danger full">Xóa danh sách hiện tại</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
